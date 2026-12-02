@@ -1,7 +1,7 @@
 import Functor_Base_Macro
 import Paramorphism_Macro
 import Product
-import Recursive_Macro
+import Recursive
 import Testing
 
 @FunctorBase

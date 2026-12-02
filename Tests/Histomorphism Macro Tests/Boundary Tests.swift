@@ -1,7 +1,7 @@
-import Cofree_Macro
+import Cofree
 import Functor_Base_Macro
 import Histomorphism_Macro
-import Recursive_Macro
+import Recursive
 import Testing
 
 @Cofree

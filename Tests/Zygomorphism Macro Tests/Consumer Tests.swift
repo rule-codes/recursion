@@ -1,6 +1,6 @@
 import Functor_Base_Macro
 import Product
-import Recursive_Macro
+import Recursive
 import Testing
 import Zygomorphism_Macro
 

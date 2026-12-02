@@ -49,7 +49,7 @@ let package = Package(
                 .product(name: "Traversable Macro", package: "functor"),
                 .product(name: "Representable Macro", package: "functor"),
                 .product(name: "Foldable Macro", package: "foldable"),
-                .product(name: "Contravariant Macro", package: "contravariant"),
+                .product(name: "Contravariant", package: "contravariant"),
                 .product(name: "Monoid Macro", package: "algebra"),
                 .product(name: "Finite Macro", package: "finite"),
             ],
@@ -114,10 +114,10 @@ let package = Package(
                 .target(name: "Paramorphism Macro"),
                 .target(name: "Anamorphism Macro"),
                 .target(name: "Catamorphism Macro"),
-                .product(name: "Cofree Macro", package: "cofree"),
-                .product(name: "Free Macro", package: "free"),
-                .product(name: "Corecursive Macro", package: "corecursive"),
-                .product(name: "Recursive Macro", package: "recursive"),
+                .product(name: "Cofree", package: "cofree"),
+                .product(name: "Free", package: "free"),
+                .product(name: "Corecursive", package: "corecursive"),
+                .product(name: "Recursive", package: "recursive"),
                 .product(name: "Functor Base Macro", package: "functor"),
                 .target(name: "Recursion Macro Plugin"),
                 .product(name: "Either", package: "either"),
@@ -156,7 +156,7 @@ let package = Package(
             name: "Anamorphism Macro Tests",
             dependencies: [
                 .product(name: "Functor Base Macro", package: "functor"),
-                .product(name: "Corecursive Macro", package: "corecursive"),
+                .product(name: "Corecursive", package: "corecursive"),
                 .target(name: "Anamorphism Macro"),
             ]
         ),
@@ -187,7 +187,7 @@ let package = Package(
             name: "Apomorphism Macro Tests",
             dependencies: [
                 .product(name: "Functor Base Macro", package: "functor"),
-                .product(name: "Corecursive Macro", package: "corecursive"),
+                .product(name: "Corecursive", package: "corecursive"),
                 .target(name: "Apomorphism Macro"),
                 .product(name: "Either", package: "either"),
             ]
@@ -215,7 +215,7 @@ let package = Package(
         .testTarget(
             name: "Catamorphism Macro Tests",
             dependencies: [
-                .product(name: "Recursive Macro", package: "recursive"),
+                .product(name: "Recursive", package: "recursive"),
                 .product(name: "Functor Base Macro", package: "functor"),
                 .target(name: "Catamorphism Macro"),
             ]
@@ -244,13 +244,13 @@ let package = Package(
         .testTarget(
             name: "Chronomorphism Macro Tests",
             dependencies: [
-                .product(name: "Recursive Macro", package: "recursive"),
+                .product(name: "Recursive", package: "recursive"),
                 .target(name: "Histomorphism Macro"),
                 .target(name: "Futumorphism Macro"),
                 .product(name: "Functor Base Macro", package: "functor"),
-                .product(name: "Free Macro", package: "free"),
-                .product(name: "Corecursive Macro", package: "corecursive"),
-                .product(name: "Cofree Macro", package: "cofree"),
+                .product(name: "Free", package: "free"),
+                .product(name: "Corecursive", package: "corecursive"),
+                .product(name: "Cofree", package: "cofree"),
                 .target(name: "Chronomorphism Macro"),
                 .target(name: "Chronomorphism Macro Core"),
                 .product(name: "SwiftParser", package: "swift-syntax"),
@@ -277,8 +277,8 @@ let package = Package(
             name: "Futumorphism Macro Tests",
             dependencies: [
                 .product(name: "Functor Base Macro", package: "functor"),
-                .product(name: "Free Macro", package: "free"),
-                .product(name: "Corecursive Macro", package: "corecursive"), .target(name: "Futumorphism Macro"),
+                .product(name: "Free", package: "free"),
+                .product(name: "Corecursive", package: "corecursive"), .target(name: "Futumorphism Macro"),
             ]
         ),
         .target(
@@ -301,9 +301,9 @@ let package = Package(
         .testTarget(
             name: "Histomorphism Macro Tests",
             dependencies: [
-                .product(name: "Recursive Macro", package: "recursive"),
+                .product(name: "Recursive", package: "recursive"),
                 .product(name: "Functor Base Macro", package: "functor"),
-                .product(name: "Cofree Macro", package: "cofree"), .target(name: "Histomorphism Macro"),
+                .product(name: "Cofree", package: "cofree"), .target(name: "Histomorphism Macro"),
                 .target(name: "Histomorphism Macro Core"),
                 .product(name: "SwiftSyntax", package: "swift-syntax"),
                 .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
@@ -358,7 +358,7 @@ let package = Package(
         .testTarget(
             name: "Paramorphism Macro Tests",
             dependencies: [
-                .product(name: "Recursive Macro", package: "recursive"),
+                .product(name: "Recursive", package: "recursive"),
                 .product(name: "Functor Base Macro", package: "functor"),
                 .target(name: "Paramorphism Macro"),
                 .target(name: "Paramorphism Macro Core"),
@@ -393,7 +393,7 @@ let package = Package(
         .testTarget(
             name: "Zygomorphism Macro Tests",
             dependencies: [
-                .product(name: "Recursive Macro", package: "recursive"),
+                .product(name: "Recursive", package: "recursive"),
                 .product(name: "Functor Base Macro", package: "functor"),
                 .target(name: "Zygomorphism Macro"),
                 .target(name: "Zygomorphism Macro Core"),

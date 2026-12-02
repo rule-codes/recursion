@@ -1,5 +1,5 @@
-import Corecursive_Macro
-import Free_Macro
+import Corecursive
+import Free
 import Functor_Base_Macro
 import Futumorphism_Macro
 import Testing

@@ -1,5 +1,5 @@
 import Apomorphism_Macro
-import Corecursive_Macro
+import Corecursive
 import Either
 import Functor_Base_Macro
 import Testing
