@@ -27,10 +27,13 @@ extension Derivation {
             switch modifier.name.tokenKind {
             case .keyword(.public), .keyword(.open):
                 return "public "
+
             case .keyword(.package), .keyword(.fileprivate):
                 return "\(modifier.name.text) "
+
             case .keyword(.private):
                 return "fileprivate "
+
             default:
                 continue
             }

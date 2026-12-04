@@ -31,6 +31,7 @@ private func fibonacci(of seed: Int) -> Int {
             switch layer {
             case .zero: 0
             case .successor(.cofree(_, .zero)): 1
+
             case .successor(.cofree(let previous, .successor(.cofree(let beforePrevious, _)))):
                 previous + beforePrevious
             }

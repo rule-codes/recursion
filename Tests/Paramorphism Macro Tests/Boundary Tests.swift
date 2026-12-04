@@ -34,6 +34,7 @@ extension `Boundary Tests` {
             let childIsZero = three.paramorphism { (layer: Count.Base<Product<Count, [Bool]>>) -> [Bool] in
                 switch layer {
                 case .zero: []
+
                 case .successor(let child):
                     if case .zero = child.values.0 { child.values.1 + [true] } else { child.values.1 + [false] }
                 }
