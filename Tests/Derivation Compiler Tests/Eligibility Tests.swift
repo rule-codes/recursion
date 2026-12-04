@@ -33,9 +33,14 @@
             "-enable-upcoming-feature", "MemberImportVisibility", "-enable-upcoming-feature", "InternalImportsByDefault",
             "-warnings-as-errors", "-I", products.path, "-F", products.appendingPathComponent("PackageFrameworks").path,
         ]
-        for name in ["Functor", "Functor Base", "Invariant", "Traversable", "Representable", "Foldable", "Contravariant", "Monoid", "Finite", "Zipper"] {
-            let executable = products.appendingPathComponent("\(name) Macro Plugin").path
-            let module = name.replacingOccurrences(of: " ", with: "_") + "_Macro_Plugin"
+        let plugins = [
+            "Functor Macro Plugin", "Functor Base Macro Plugin", "Invariant Macro Plugin", "Traversable Macro Plugin",
+            "Representable Macro Plugin", "Foldable Macro Plugin", "Contravariant Macro", "Monoid Macro Plugin",
+            "Finite Macro Plugin", "Zipper Macro Plugin",
+        ]
+        for name in plugins {
+            let executable = products.appendingPathComponent(name).path
+            let module = name.replacingOccurrences(of: " ", with: "_")
             process.arguments! += ["-Xfrontend", "-load-plugin-executable", "-Xfrontend", "\(executable)#\(module)"]
         }
         process.arguments!.append(source.path)
