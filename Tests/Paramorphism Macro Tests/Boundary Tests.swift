@@ -1,7 +1,4 @@
-import Functor_Base_Macro
-import Paramorphism_Macro
-import Product
-import Recursive
+import Recursion
 import Testing
 
 @FunctorBase

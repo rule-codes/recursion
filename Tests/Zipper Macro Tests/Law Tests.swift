@@ -1,5 +1,5 @@
+import Recursion
 import Testing
-import Zipper_Macro
 
 @Zipper private indirect enum Tree<A> {
     case leaf(A)

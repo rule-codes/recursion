@@ -1,4 +1,4 @@
-import Histomorphism_Macro_Core
+import Histomorphism_Macro
 import SwiftSyntax
 import SwiftSyntaxBuilder
 import Testing

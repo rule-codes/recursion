@@ -2,7 +2,7 @@ import SwiftParser
 import SwiftSyntax
 import Testing
 
-@testable import Zygomorphism_Macro_Core
+@testable import Zygomorphism_Macro
 
 enum `Derivation Tests` {}
 

@@ -2,7 +2,7 @@ import SwiftParser
 import SwiftSyntax
 import Testing
 
-@testable import Paramorphism_Macro_Core
+@testable import Paramorphism_Macro
 
 enum `Derivation Tests` {}
 

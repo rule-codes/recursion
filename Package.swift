@@ -12,17 +12,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Zipper Macro", targets: ["Zipper Macro"]),
-        .library(name: "Recursion Macro", targets: ["Recursion Macro"]),
-        .library(name: "Anamorphism Macro", targets: ["Anamorphism Macro"]),
-        .library(name: "Apomorphism Macro", targets: ["Apomorphism Macro"]),
-        .library(name: "Catamorphism Macro", targets: ["Catamorphism Macro"]),
-        .library(name: "Chronomorphism Macro", targets: ["Chronomorphism Macro"]),
-        .library(name: "Futumorphism Macro", targets: ["Futumorphism Macro"]),
-        .library(name: "Histomorphism Macro", targets: ["Histomorphism Macro"]),
-        .library(name: "Hylomorphism Macro", targets: ["Hylomorphism Macro"]),
-        .library(name: "Paramorphism Macro", targets: ["Paramorphism Macro"]),
-        .library(name: "Zygomorphism Macro", targets: ["Zygomorphism Macro"]),
+        .library(name: "Recursion", targets: ["Recursion"])
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/finite", branch: "main"),
@@ -39,10 +29,135 @@ let package = Package(
         .package(url: "https://github.com/swiftlang/swift-syntax.git", "604.0.0"..<"605.0.0"),
     ],
     targets: [
-        .testTarget(
-            name: "Derivation Compiler Tests",
+        .target(
+            name: "Recursion",
             dependencies: [
+                .target(name: "Anamorphism Macro"),
+                .target(name: "Apomorphism Macro"),
+                .target(name: "Catamorphism Macro"),
+                .target(name: "Chronomorphism Macro"),
+                .target(name: "Futumorphism Macro"),
+                .target(name: "Histomorphism Macro"),
+                .target(name: "Hylomorphism Macro"),
+                .target(name: "Paramorphism Macro"),
+                .target(name: "Recursion Macro"),
                 .target(name: "Zipper Macro"),
+                .target(name: "Zygomorphism Macro"),
+                .product(name: "Cofree", package: "cofree"),
+                .product(name: "Corecursive", package: "corecursive"),
+                .product(name: "Either", package: "either"),
+                .product(name: "Free", package: "free"),
+                .product(name: "Functor Base Macro", package: "functor"),
+                .product(name: "Product", package: "product"),
+                .product(name: "Recursive", package: "recursive"),
+            ]
+        ),
+        .macro(
+            name: "Anamorphism Macro",
+            dependencies: [
+                .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
+                .product(name: "SwiftSyntax", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
+            ]
+        ),
+        .macro(
+            name: "Apomorphism Macro",
+            dependencies: [
+                .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
+                .product(name: "SwiftSyntax", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
+            ]
+        ),
+        .macro(
+            name: "Catamorphism Macro",
+            dependencies: [
+                .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
+                .product(name: "SwiftSyntax", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
+            ]
+        ),
+        .macro(
+            name: "Chronomorphism Macro",
+            dependencies: [
+                .product(name: "Type Algebra Syntax", package: "algebra"),
+                .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
+                .product(name: "SwiftSyntax", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
+            ]
+        ),
+        .macro(
+            name: "Futumorphism Macro",
+            dependencies: [
+                .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
+                .product(name: "SwiftSyntax", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
+            ]
+        ),
+        .macro(
+            name: "Histomorphism Macro",
+            dependencies: [
+                .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
+                .product(name: "SwiftSyntax", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
+            ]
+        ),
+        .macro(
+            name: "Hylomorphism Macro",
+            dependencies: [
+                .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
+                .product(name: "SwiftSyntax", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
+            ]
+        ),
+        .macro(
+            name: "Paramorphism Macro",
+            dependencies: [
+                .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
+                .product(name: "SwiftSyntax", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
+            ]
+        ),
+        .macro(
+            name: "Recursion Macro",
+            dependencies: [
+                .product(name: "Type Algebra Syntax", package: "algebra"),
+                .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
+                .product(name: "SwiftSyntax", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
+            ]
+        ),
+        .macro(
+            name: "Zipper Macro",
+            dependencies: [
+                .product(name: "Type Algebra Syntax", package: "algebra"),
+                .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
+                .product(name: "SwiftSyntax", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
+            ]
+        ),
+        .macro(
+            name: "Zygomorphism Macro",
+            dependencies: [
+                .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
+                .product(name: "SwiftSyntax", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
+            ]
+        ),
+        .testTarget(
+            name: "Recursion Tests",
+            dependencies: [
+                .target(name: "Recursion"),
                 .product(name: "Functor Macro", package: "functor"),
                 .product(name: "Functor Base Macro", package: "functor"),
                 .product(name: "Invariant Macro", package: "functor"),
@@ -56,348 +171,79 @@ let package = Package(
             resources: [.copy("Fixtures")]
         ),
         .testTarget(
-            name: "Zipper Macro Tests",
-            dependencies: [
-                .target(name: "Zipper Macro")
-            ]
-        ),
-        .target(
-            name: "Zipper Macro",
-            dependencies: [
-                .target(name: "Zipper Macro Plugin")
-            ]
-        ),
-        .macro(
-            name: "Zipper Macro Plugin",
-            dependencies: [
-                .target(name: "Zipper Macro Core"),
-                .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
-                .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
-                .product(name: "SwiftSyntax", package: "swift-syntax"),
-            ]
-        ),
-        .target(
-            name: "Zipper Macro Core",
-            dependencies: [
-                .product(name: "SwiftSyntax", package: "swift-syntax"),
-                .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
-                .product(name: "Type Algebra Syntax", package: "algebra"),
-            ]
-        ),
-        .target(
-            name: "Recursion Macro Core",
-            dependencies: [
-                .product(name: "SwiftSyntax", package: "swift-syntax"),
-                .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
-                .product(name: "Type Algebra Syntax", package: "algebra"),
-            ]
-        ),
-        .macro(
-            name: "Recursion Macro Plugin",
-            dependencies: [
-                .product(name: "Type Algebra Syntax", package: "algebra"),
-                .target(name: "Recursion Macro Core"),
-                .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
-                .product(name: "SwiftSyntax", package: "swift-syntax"),
-                .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
-            ]
-        ),
-        .target(
-            name: "Recursion Macro",
-            dependencies: [
-                .target(name: "Chronomorphism Macro"),
-                .target(name: "Zygomorphism Macro"),
-                .target(name: "Hylomorphism Macro"),
-                .target(name: "Futumorphism Macro"),
-                .target(name: "Histomorphism Macro"),
-                .target(name: "Apomorphism Macro"),
-                .target(name: "Paramorphism Macro"),
-                .target(name: "Anamorphism Macro"),
-                .target(name: "Catamorphism Macro"),
-                .product(name: "Cofree", package: "cofree"),
-                .product(name: "Free", package: "free"),
-                .product(name: "Corecursive", package: "corecursive"),
-                .product(name: "Recursive", package: "recursive"),
-                .product(name: "Functor Base Macro", package: "functor"),
-                .target(name: "Recursion Macro Plugin"),
-                .product(name: "Either", package: "either"),
-                .product(name: "Product", package: "product"),
-            ]
-        ),
-        .testTarget(
-            name: "Recursion Macro Tests",
-            dependencies: [
-                .target(name: "Recursion Macro"),
-                .product(name: "Either", package: "either"),
-                .product(name: "Product", package: "product"),
-            ]
-        ),
-        .target(
-            name: "Anamorphism Macro Core",
-            dependencies: [
-                .product(name: "SwiftSyntax", package: "swift-syntax"),
-                .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
-            ]
-        ),
-        .macro(
-            name: "Anamorphism Macro Plugin",
-            dependencies: [
-                .target(name: "Anamorphism Macro Core"),
-                .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
-                .product(name: "SwiftSyntax", package: "swift-syntax"),
-                .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
-            ]
-        ),
-        .target(
-            name: "Anamorphism Macro",
-            dependencies: [.target(name: "Anamorphism Macro Plugin")]
-        ),
-        .testTarget(
             name: "Anamorphism Macro Tests",
             dependencies: [
-                .product(name: "Functor Base Macro", package: "functor"),
-                .product(name: "Corecursive", package: "corecursive"),
-                .target(name: "Anamorphism Macro"),
-            ]
-        ),
-        .target(
-            name: "Apomorphism Macro Core",
-            dependencies: [
-                .product(name: "SwiftSyntax", package: "swift-syntax"),
-                .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
-            ]
-        ),
-        .macro(
-            name: "Apomorphism Macro Plugin",
-            dependencies: [
-                .target(name: "Apomorphism Macro Core"),
-                .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
-                .product(name: "SwiftSyntax", package: "swift-syntax"),
-                .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
-            ]
-        ),
-        .target(
-            name: "Apomorphism Macro",
-            dependencies: [
-                .target(name: "Apomorphism Macro Plugin"),
-                .product(name: "Either", package: "either"),
+                .target(name: "Recursion")
             ]
         ),
         .testTarget(
             name: "Apomorphism Macro Tests",
             dependencies: [
-                .product(name: "Functor Base Macro", package: "functor"),
-                .product(name: "Corecursive", package: "corecursive"),
-                .target(name: "Apomorphism Macro"),
-                .product(name: "Either", package: "either"),
+                .target(name: "Recursion")
             ]
-        ),
-        .target(
-            name: "Catamorphism Macro Core",
-            dependencies: [
-                .product(name: "SwiftSyntax", package: "swift-syntax"),
-                .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
-            ]
-        ),
-        .macro(
-            name: "Catamorphism Macro Plugin",
-            dependencies: [
-                .target(name: "Catamorphism Macro Core"),
-                .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
-                .product(name: "SwiftSyntax", package: "swift-syntax"),
-                .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
-            ]
-        ),
-        .target(
-            name: "Catamorphism Macro",
-            dependencies: [.target(name: "Catamorphism Macro Plugin")]
         ),
         .testTarget(
             name: "Catamorphism Macro Tests",
             dependencies: [
-                .product(name: "Recursive", package: "recursive"),
-                .product(name: "Functor Base Macro", package: "functor"),
-                .target(name: "Catamorphism Macro"),
+                .target(name: "Recursion")
             ]
-        ),
-        .target(
-            name: "Chronomorphism Macro Core",
-            dependencies: [
-                .product(name: "Type Algebra Syntax", package: "algebra"),
-                .product(name: "SwiftSyntax", package: "swift-syntax"),
-                .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
-            ]
-        ),
-        .macro(
-            name: "Chronomorphism Macro Plugin",
-            dependencies: [
-                .target(name: "Chronomorphism Macro Core"),
-                .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
-                .product(name: "SwiftSyntax", package: "swift-syntax"),
-                .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
-            ]
-        ),
-        .target(
-            name: "Chronomorphism Macro",
-            dependencies: [.target(name: "Chronomorphism Macro Plugin")]
         ),
         .testTarget(
             name: "Chronomorphism Macro Tests",
             dependencies: [
-                .product(name: "Recursive", package: "recursive"),
-                .target(name: "Histomorphism Macro"),
-                .target(name: "Futumorphism Macro"),
-                .product(name: "Functor Base Macro", package: "functor"),
-                .product(name: "Free", package: "free"),
-                .product(name: "Corecursive", package: "corecursive"),
-                .product(name: "Cofree", package: "cofree"),
+                .target(name: "Recursion"),
                 .target(name: "Chronomorphism Macro"),
-                .target(name: "Chronomorphism Macro Core"),
                 .product(name: "SwiftParser", package: "swift-syntax"),
-            ]
-        ),
-        .target(
-            name: "Futumorphism Macro Core",
-            dependencies: [
                 .product(name: "SwiftSyntax", package: "swift-syntax"),
-                .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
             ]
         ),
-        .macro(
-            name: "Futumorphism Macro Plugin",
-            dependencies: [
-                .target(name: "Futumorphism Macro Core"),
-                .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
-                .product(name: "SwiftSyntax", package: "swift-syntax"),
-                .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
-            ]
-        ),
-        .target(name: "Futumorphism Macro", dependencies: [.target(name: "Futumorphism Macro Plugin")]),
         .testTarget(
             name: "Futumorphism Macro Tests",
             dependencies: [
-                .product(name: "Functor Base Macro", package: "functor"),
-                .product(name: "Free", package: "free"),
-                .product(name: "Corecursive", package: "corecursive"), .target(name: "Futumorphism Macro"),
+                .target(name: "Recursion")
             ]
         ),
-        .target(
-            name: "Histomorphism Macro Core",
-            dependencies: [
-                .product(name: "SwiftSyntax", package: "swift-syntax"),
-                .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
-            ]
-        ),
-        .macro(
-            name: "Histomorphism Macro Plugin",
-            dependencies: [
-                .target(name: "Histomorphism Macro Core"),
-                .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
-                .product(name: "SwiftSyntax", package: "swift-syntax"),
-                .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
-            ]
-        ),
-        .target(name: "Histomorphism Macro", dependencies: [.target(name: "Histomorphism Macro Plugin")]),
         .testTarget(
             name: "Histomorphism Macro Tests",
             dependencies: [
-                .product(name: "Recursive", package: "recursive"),
-                .product(name: "Functor Base Macro", package: "functor"),
-                .product(name: "Cofree", package: "cofree"), .target(name: "Histomorphism Macro"),
-                .target(name: "Histomorphism Macro Core"),
+                .target(name: "Recursion"),
+                .target(name: "Histomorphism Macro"),
                 .product(name: "SwiftSyntax", package: "swift-syntax"),
                 .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
             ]
         ),
-        .target(
-            name: "Hylomorphism Macro Core",
-            dependencies: [
-                .product(name: "SwiftSyntax", package: "swift-syntax"),
-                .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
-            ]
-        ),
-        .macro(
-            name: "Hylomorphism Macro Plugin",
-            dependencies: [
-                .target(name: "Hylomorphism Macro Core"),
-                .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
-                .product(name: "SwiftSyntax", package: "swift-syntax"),
-                .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
-            ]
-        ),
-        .target(name: "Hylomorphism Macro", dependencies: [.target(name: "Hylomorphism Macro Plugin")]),
         .testTarget(
             name: "Hylomorphism Macro Tests",
             dependencies: [
-                .product(name: "Functor Base Macro", package: "functor"), .target(name: "Hylomorphism Macro"),
-            ]
-        ),
-        .target(
-            name: "Paramorphism Macro Core",
-            dependencies: [
-                .product(name: "SwiftSyntax", package: "swift-syntax"),
-                .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
-            ]
-        ),
-        .macro(
-            name: "Paramorphism Macro Plugin",
-            dependencies: [
-                .target(name: "Paramorphism Macro Core"),
-                .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
-                .product(name: "SwiftSyntax", package: "swift-syntax"),
-                .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
-            ]
-        ),
-        .target(
-            name: "Paramorphism Macro",
-            dependencies: [
-                .target(name: "Paramorphism Macro Plugin"),
-                .product(name: "Product", package: "product"),
+                .target(name: "Recursion")
             ]
         ),
         .testTarget(
             name: "Paramorphism Macro Tests",
             dependencies: [
-                .product(name: "Recursive", package: "recursive"),
-                .product(name: "Functor Base Macro", package: "functor"),
+                .target(name: "Recursion"),
                 .target(name: "Paramorphism Macro"),
-                .target(name: "Paramorphism Macro Core"),
-                .product(name: "Product", package: "product"),
                 .product(name: "SwiftParser", package: "swift-syntax"),
                 .product(name: "SwiftSyntax", package: "swift-syntax"),
             ]
         ),
-        .target(
-            name: "Zygomorphism Macro Core",
+        .testTarget(
+            name: "Recursion Macro Tests",
             dependencies: [
-                .product(name: "SwiftSyntax", package: "swift-syntax"),
-                .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
+                .target(name: "Recursion")
             ]
         ),
-        .macro(
-            name: "Zygomorphism Macro Plugin",
+        .testTarget(
+            name: "Zipper Macro Tests",
             dependencies: [
-                .target(name: "Zygomorphism Macro Core"),
-                .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
-                .product(name: "SwiftSyntax", package: "swift-syntax"),
-                .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
-            ]
-        ),
-        .target(
-            name: "Zygomorphism Macro",
-            dependencies: [
-                .target(name: "Zygomorphism Macro Plugin"),
-                .product(name: "Product", package: "product"),
+                .target(name: "Recursion")
             ]
         ),
         .testTarget(
             name: "Zygomorphism Macro Tests",
             dependencies: [
-                .product(name: "Recursive", package: "recursive"),
-                .product(name: "Functor Base Macro", package: "functor"),
+                .target(name: "Recursion"),
                 .target(name: "Zygomorphism Macro"),
-                .target(name: "Zygomorphism Macro Core"),
-                .product(name: "Product", package: "product"),
                 .product(name: "SwiftParser", package: "swift-syntax"),
                 .product(name: "SwiftSyntax", package: "swift-syntax"),
             ]

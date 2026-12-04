@@ -1,11 +1,4 @@
-import Chronomorphism_Macro
-import Cofree
-import Corecursive
-import Free
-import Functor_Base_Macro
-import Futumorphism_Macro
-import Histomorphism_Macro
-import Recursive
+import Recursion
 import Testing
 
 @Cofree

@@ -1,6 +1,4 @@
-import Either
-import Product
-import Recursion_Macro
+import Recursion
 import Testing
 
 @Recursion
