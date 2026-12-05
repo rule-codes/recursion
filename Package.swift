@@ -25,10 +25,10 @@ let package = Package(
         .library(name: "Zygomorphism Macro", targets: ["Zygomorphism Macro"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/finite", branch: "main"),
+        .package(url: "https://github.com/rule-codes/finite", branch: "main", traits: [.defaults, "Syntax"]),
         .package(url: "https://github.com/rule-codes/contravariant", branch: "main"),
         .package(url: "https://github.com/rule-codes/foldable", branch: "main"),
-        .package(url: "https://github.com/rule-codes/algebra", branch: "main"),
+        .package(url: "https://github.com/rule-codes/algebra", branch: "main", traits: [.defaults, "Syntax"]),
         .package(url: "https://github.com/rule-codes/cofree", branch: "main"),
         .package(url: "https://github.com/rule-codes/free", branch: "main"),
         .package(url: "https://github.com/rule-codes/corecursive", branch: "main"),
@@ -50,7 +50,7 @@ let package = Package(
                 .product(name: "Representable Macro", package: "functor"),
                 .product(name: "Foldable Macro", package: "foldable"),
                 .product(name: "Contravariant", package: "contravariant"),
-                .product(name: "Monoid Macro", package: "algebra"),
+                .product(name: "Algebra Monoid Macro", package: "algebra"),
                 .product(name: "Finite Macro", package: "finite"),
             ],
             resources: [.copy("Fixtures")]
@@ -81,7 +81,7 @@ let package = Package(
             dependencies: [
                 .product(name: "SwiftSyntax", package: "swift-syntax"),
                 .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
-                .product(name: "Type Algebra Syntax", package: "algebra"),
+                .product(name: "Algebra Shape Macro Support", package: "algebra"),
             ]
         ),
         .target(
@@ -89,13 +89,13 @@ let package = Package(
             dependencies: [
                 .product(name: "SwiftSyntax", package: "swift-syntax"),
                 .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
-                .product(name: "Type Algebra Syntax", package: "algebra"),
+                .product(name: "Algebra Shape Macro Support", package: "algebra"),
             ]
         ),
         .macro(
             name: "Recursion Macro Plugin",
             dependencies: [
-                .product(name: "Type Algebra Syntax", package: "algebra"),
+                .product(name: "Algebra Shape Macro Support", package: "algebra"),
                 .target(name: "Recursion Macro Core"),
                 .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
                 .product(name: "SwiftSyntax", package: "swift-syntax"),
@@ -223,7 +223,7 @@ let package = Package(
         .target(
             name: "Chronomorphism Macro Core",
             dependencies: [
-                .product(name: "Type Algebra Syntax", package: "algebra"),
+                .product(name: "Algebra Shape Macro Support", package: "algebra"),
                 .product(name: "SwiftSyntax", package: "swift-syntax"),
                 .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
             ]

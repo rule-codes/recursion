@@ -1,6 +1,6 @@
 public import SwiftSyntax
 import SwiftSyntaxBuilder
-import Type_Algebra_Syntax
+import Algebra_Shape_Macro_Support
 
 public enum Derivation {}
 
@@ -27,7 +27,7 @@ extension Derivation {
         existing: Set<String>,
         of declaration: EnumDeclSyntax
     ) throws -> [DeclSyntax] {
-        try Type.Syntax.Recursion.validate(declaration)
+        try Algebra.Shape.Syntax.Recursion.validate(declaration)
         var selected: Set<String> = []
         func include(_ name: String) {
             guard selected.insert(name).inserted else { return }
@@ -60,7 +60,7 @@ extension Derivation {
 
 extension Derivation {
     private static func access(of declaration: EnumDeclSyntax) -> String {
-        Type.Syntax.Recursion.access(of: declaration)
+        Algebra.Shape.Syntax.Recursion.access(of: declaration)
     }
 
     private static func anamorphism(of declaration: EnumDeclSyntax) -> [DeclSyntax] {
@@ -129,14 +129,14 @@ extension Derivation {
     private static func cofree(
         of declaration: EnumDeclSyntax
     ) throws -> [DeclSyntax] {
-        let variable = Type.Variable("Recursion")
-        let layer = try Type.Syntax.Recursion.polynomial(of: declaration, variable: variable)
-        let carrier = try Type.Recursion.cofree(
+        let variable = Algebra.Shape.Variable("Recursion")
+        let layer = try Algebra.Shape.Syntax.Recursion.polynomial(of: declaration, variable: variable)
+        let carrier = try Algebra.Shape.Recursion.cofree(
             layer: layer.expression,
             variable: variable,
             observing: .atom(.init("Value"))
         )
-        let representation = Type.Syntax.Interpretation(
+        let representation = Algebra.Shape.Syntax.Interpretation(
             atoms: [.init("Value"): TypeSyntax(stringLiteral: "Value")],
             representations: [layer.expression: TypeSyntax(stringLiteral: "Base<Cofree<Value>>")]
         )
@@ -166,12 +166,12 @@ extension Derivation {
     }
 
     private static func corecursive(of declaration: EnumDeclSyntax) -> [DeclSyntax] {
-        let branches = Type.Syntax.Recursion.elements(of: declaration).map { element in
-            let parameters = Type.Syntax.Recursion.parameters(of: element)
+        let branches = Algebra.Shape.Syntax.Recursion.elements(of: declaration).map { element in
+            let parameters = Algebra.Shape.Syntax.Recursion.parameters(of: element)
             guard !parameters.isEmpty else {
                 return "case .\(element.name.text): return .\(element.name.text)"
             }
-            return "case let .\(element.name.text)(\(Type.Syntax.Recursion.pattern(of: parameters))): return .\(element.name.text)(\(Type.Syntax.Recursion.arguments(of: parameters)))"
+            return "case let .\(element.name.text)(\(Algebra.Shape.Syntax.Recursion.pattern(of: parameters))): return .\(element.name.text)(\(Algebra.Shape.Syntax.Recursion.arguments(of: parameters)))"
         }.joined(separator: "\n")
         return [
             """
@@ -187,19 +187,19 @@ extension Derivation {
     private static func free(
         of declaration: EnumDeclSyntax
     ) throws -> [DeclSyntax] {
-        let variable = Type.Variable("Recursion")
-        let layer = try Type.Syntax.Recursion.polynomial(of: declaration, variable: variable)
-        let carrier = try Type.Recursion.free(
+        let variable = Algebra.Shape.Variable("Recursion")
+        let layer = try Algebra.Shape.Syntax.Recursion.polynomial(of: declaration, variable: variable)
+        let carrier = try Algebra.Shape.Recursion.free(
             layer: layer.expression,
             variable: variable,
             returning: .atom(.init("Value"))
         )
-        let representation = Type.Syntax.Interpretation(
+        let representation = Algebra.Shape.Syntax.Interpretation(
             atoms: [.init("Value"): TypeSyntax(stringLiteral: "Value")],
             representations: [layer.expression: TypeSyntax(stringLiteral: "Base<Free<Value>>")]
         )
         guard case .sum(let alternatives) = carrier.body else {
-            throw Type.Failure("free carrier requires a sum")
+            throw Algebra.Shape.Failure("free carrier requires a sum")
         }
         let cases = try zip(["pure", "suspend"], alternatives).map {
             "case \($0)(\(try representation.type($1)))"
@@ -235,13 +235,13 @@ extension Derivation {
     }
 
     private static func functorBase(of declaration: EnumDeclSyntax) -> [DeclSyntax] {
-        let cases = Type.Syntax.Recursion.elements(of: declaration).map { element in
-            let parameters = Type.Syntax.Recursion.parameters(of: element).map { parameter in
+        let cases = Algebra.Shape.Syntax.Recursion.elements(of: declaration).map { element in
+            let parameters = Algebra.Shape.Syntax.Recursion.parameters(of: element).map { parameter in
                 let type =
-                    Type.Syntax.Recursion.isRecursive(parameter.type, in: declaration)
+                    Algebra.Shape.Syntax.Recursion.isRecursive(parameter.type, in: declaration)
                     ? "Recursive"
                     : parameter.type.trimmedDescription
-                guard let label = Type.Syntax.Recursion.label(of: parameter) else { return type }
+                guard let label = Algebra.Shape.Syntax.Recursion.label(of: parameter) else { return type }
                 return "\(label): \(type)"
             }.joined(separator: ", ")
             return parameters.isEmpty
@@ -327,12 +327,12 @@ extension Derivation {
     }
 
     private static func recursive(of declaration: EnumDeclSyntax) -> [DeclSyntax] {
-        let branches = Type.Syntax.Recursion.elements(of: declaration).map { element in
-            let parameters = Type.Syntax.Recursion.parameters(of: element)
+        let branches = Algebra.Shape.Syntax.Recursion.elements(of: declaration).map { element in
+            let parameters = Algebra.Shape.Syntax.Recursion.parameters(of: element)
             guard !parameters.isEmpty else {
                 return "case .\(element.name.text): return .\(element.name.text)"
             }
-            return "case let .\(element.name.text)(\(Type.Syntax.Recursion.pattern(of: parameters))): return .\(element.name.text)(\(Type.Syntax.Recursion.arguments(of: parameters)))"
+            return "case let .\(element.name.text)(\(Algebra.Shape.Syntax.Recursion.pattern(of: parameters))): return .\(element.name.text)(\(Algebra.Shape.Syntax.Recursion.arguments(of: parameters)))"
         }.joined(separator: "\n")
         return [
             """

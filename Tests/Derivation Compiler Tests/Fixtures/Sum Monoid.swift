@@ -1,4 +1,4 @@
-import Monoid_Macro
+import Algebra_Monoid_Macro
 
 @Monoid enum Invalid {
     case a

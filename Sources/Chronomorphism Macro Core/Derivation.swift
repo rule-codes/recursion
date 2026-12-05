@@ -1,12 +1,12 @@
 public import SwiftSyntax
 import SwiftSyntaxBuilder
-import Type_Algebra_Syntax
+import Algebra_Shape_Macro_Support
 
 public enum Derivation {}
 
 extension Derivation {
     public static func expansion(of declaration: EnumDeclSyntax) -> [DeclSyntax] {
-        let access = Type.Syntax.Recursion.access(of: declaration)
+        let access = Algebra.Shape.Syntax.Recursion.access(of: declaration)
         return [
             """
             \(raw: access)static func chronomorphism<Seed, Result>(
