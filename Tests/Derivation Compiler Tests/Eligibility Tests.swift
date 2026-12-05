@@ -35,7 +35,7 @@
         ]
         let plugins = [
             "Functor Macro Plugin", "Functor Base Macro Plugin", "Invariant Macro Plugin", "Traversable Macro Plugin",
-            "Representable Macro Plugin", "Foldable Macro Plugin", "Contravariant Macro", "Monoid Macro Plugin",
+            "Representable Macro Plugin", "Foldable Macro Plugin", "Contravariant Macro", "Algebra Monoid Macro Plugin",
             "Finite Macro Plugin", "Zipper Macro Plugin",
         ]
         for name in plugins {
