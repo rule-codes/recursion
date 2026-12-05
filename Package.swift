@@ -15,7 +15,7 @@ let package = Package(
         .library(name: "Recursion", targets: ["Recursion"])
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/diagnostic", branch: "main"),
+        .package(url: "https://github.com/rule-codes/compiler", branch: "main"),
         .package(url: "https://github.com/rule-codes/finite", branch: "main", traits: [.defaults, "Syntax"]),
         .package(url: "https://github.com/rule-codes/contravariant", branch: "main"),
         .package(url: "https://github.com/rule-codes/foldable", branch: "main"),
@@ -168,7 +168,7 @@ let package = Package(
                 .product(name: "Contravariant", package: "contravariant"),
                 .product(name: "Algebra Monoid Macro", package: "algebra"),
                 .product(name: "Finite Macro", package: "finite"),
-                .product(name: "Diagnostic Test Support", package: "diagnostic"),
+                .product(name: "Compiler Test Support", package: "compiler"),
             ],
             resources: [.copy("Fixtures")]
         ),
