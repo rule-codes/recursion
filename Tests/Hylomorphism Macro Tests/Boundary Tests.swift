@@ -1,5 +1,4 @@
-import Functor_Base_Macro
-import Hylomorphism_Macro
+import Recursion
 import Testing
 
 @FunctorBase

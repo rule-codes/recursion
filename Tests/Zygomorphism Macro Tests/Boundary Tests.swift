@@ -1,8 +1,5 @@
-import Functor_Base_Macro
-import Product
-import Recursive
+import Recursion
 import Testing
-import Zygomorphism_Macro
 
 @FunctorBase
 @Recursive

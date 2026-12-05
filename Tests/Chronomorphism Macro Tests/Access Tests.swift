@@ -1,4 +1,4 @@
-import Chronomorphism_Macro_Core
+import Chronomorphism_Macro
 import SwiftParser
 import SwiftSyntax
 import Testing

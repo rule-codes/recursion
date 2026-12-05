@@ -1,11 +1,4 @@
-import Chronomorphism_Macro
-import Cofree
-import Corecursive
-import Free
-import Functor_Base_Macro
-import Futumorphism_Macro
-import Histomorphism_Macro
-import Recursive
+import Recursion
 import Testing
 
 @Cofree
@@ -31,6 +24,7 @@ private func fibonacci(of seed: Int) -> Int {
             switch layer {
             case .zero: 0
             case .successor(.cofree(_, .zero)): 1
+
             case .successor(.cofree(let previous, .successor(.cofree(let beforePrevious, _)))):
                 previous + beforePrevious
             }

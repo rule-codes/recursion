@@ -1,7 +1,4 @@
-import Apomorphism_Macro
-import Corecursive
-import Either
-import Functor_Base_Macro
+import Recursion
 import Testing
 
 @Corecursive

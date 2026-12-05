@@ -1,6 +1,4 @@
-import Anamorphism_Macro
-import Corecursive
-import Functor_Base_Macro
+import Recursion
 import Testing
 
 @Corecursive

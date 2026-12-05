@@ -1,6 +1,4 @@
-import Catamorphism_Macro
-import Functor_Base_Macro
-import Recursive
+import Recursion
 import Testing
 
 @FunctorBase
