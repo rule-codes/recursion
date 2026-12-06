@@ -72,7 +72,7 @@ private func render(_ cofree: T.Cofree<Int>) -> String {
         case .node(let l, let r): l.extract + r.extract
         }
     }
-    (0...4).forEach { seed in
+    for seed in (0...4) {
         #expect(T.chronomorphism(seed, coalgebra: future, algebra: history) == T.futumorphism(seed, future).histomorphism(history))
         let coalgebra: (Int) -> T.Base<Int> = { $0 == 0 ? .leaf(1) : .node($0 - 1, 0) }
         #expect(T.hylomorphism(seed, coalgebra: coalgebra, algebra: algebra) == T.anamorphism(seed, coalgebra).catamorphism(algebra))
