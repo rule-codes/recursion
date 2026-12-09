@@ -1,6 +1,6 @@
 # recursion
 
-Use this package when several recursion schemes should be derived for the same recursive enums at once. They all share one `Base` functor, one `project()` and one `embed(_:)`. Start from `@Recursion` with `RecursionScheme` selections, or from `@Zipper` for persistent navigation into a recursive enum. When one enum needs a single scheme, use that scheme's own package (for example `@Catamorphism` from swift-catamorphism or `@Recursive` from swift-recursive). This package re-exports those macros.
+Use this package when several recursion schemes should be derived for the same recursive enums at once. They all share one `Base` functor, one `project()` and one `embed(_:)`. Start from `@Recursion` with `RecursionScheme` selections, or from `@Zipper` for persistent navigation into a recursive enum. When one enum needs a single scheme, use that scheme's own package (for example `@Catamorphism` from swift-catamorphism or `@Recursive` from recursive). This package re-exports those macros.
 
 ## Laws
 
