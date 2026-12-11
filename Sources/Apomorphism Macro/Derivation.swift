@@ -4,10 +4,6 @@ import SwiftSyntaxBuilder
 public enum Derivation {}
 
 extension Derivation {
-    /// The generated `apomorphism` unfolds iteratively, so its stack depth does not grow with
-    /// the depth of the result: it first unfolds breadth-first into a list of layers whose
-    /// children are positions in that list, then embeds the layers from the last one back to
-    /// the first, so each layer's children are already built when it is embedded.
     public static func expansion(of declaration: EnumDeclSyntax) -> [DeclSyntax] {
         let access =
             declaration.modifiers.contains { $0.name.tokenKind == .keyword(.public) }

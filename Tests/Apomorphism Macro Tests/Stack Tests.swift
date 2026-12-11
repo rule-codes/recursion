@@ -17,8 +17,6 @@ private indirect enum Tree {
     case node(Tree, Tree)
 }
 
-/// Counts the links while releasing them one at a time, so tearing a deep chain down does not
-/// recurse either.
 private func length(_ value: consuming Chain) -> Int {
     var count = 0
     var current = consume value

@@ -25,9 +25,6 @@ extension Derivation {
         ]
     }
 
-    /// The access modifier the generated member carries: the enum's own level,
-    /// with `private` widened to `fileprivate` so the member stays reachable
-    /// wherever the enum is.
     static func access(of declaration: EnumDeclSyntax) -> String {
         for modifier in declaration.modifiers {
             switch modifier.name.tokenKind {

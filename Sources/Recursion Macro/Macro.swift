@@ -16,7 +16,6 @@ extension Macro {
         } catch let failure as Algebra.Shape.Failure {
             throw failure
         } catch {
-            // WHY: Algebra Shape Macro Support throws only Algebra.Shape.Failure, but untyped.
             throw Algebra.Shape.Failure(String(describing: error))
         }
         if declaration.memberBlock.members.contains(where: { $0.decl.is(EnumCaseDeclSyntax.self) }) {
