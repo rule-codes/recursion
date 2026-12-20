@@ -20,9 +20,10 @@ extension Derivation {
             let variable = Algebra.Shape.Variable("Recursion")
             let polynomial = try Algebra.Shape.Syntax.Recursion.polynomial(of: enumeration, variable: variable)
             let holes = try polynomial.contexts(for: variable)
+            let grouped = Dictionary(grouping: holes, by: \.alternative)
             for (alternative, item) in Algebra.Shape.Syntax.Recursion.elements(of: enumeration).enumerated() {
                 let parameters = Algebra.Shape.Syntax.Recursion.parameters(of: item)
-                let recursive = holes.filter { $0.alternative == alternative }.map(\.position)
+                let recursive = (grouped[alternative] ?? []).map(\.position)
                 if recursive.isEmpty {
                     descending.append("case .\(item.name.text): return nil")
                     continue
@@ -30,7 +31,7 @@ extension Derivation {
                 let bindings = parameters.indices.map { "value\($0)" }
                 let cases = recursive.enumerated().map { ordinal, hole -> String in
                     let name = "\(item.name.text)_\(hole)"
-                    let others = parameters.indices.filter { $0 != hole }
+                    let others = Array(0..<hole) + Array((hole + 1)..<parameters.count)
                     let payload = others.map { parameters[$0].type.trimmedDescription == "Self" ? type : parameters[$0].type.trimmedDescription }.joined(separator: ", ")
                     contexts.append("case \(name)" + (others.isEmpty ? "" : "(\(payload))"))
                     let pattern = others.isEmpty ? ".\(name)" : "let .\(name)(\(others.map { bindings[$0] }.joined(separator: ", ")))"
