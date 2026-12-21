@@ -1,4 +1,4 @@
-import Representable_Macro
+import Functor_Representable_Macro
 
 @Representable struct Invalid<A> {
     let value: A
