@@ -23,7 +23,7 @@
             let triple = "x86_64-apple-macos27.0"
         #endif
         let plugins = try products.plugins([
-            "Functor Macro Plugin", "Functor Base Macro Plugin", "Invariant Macro Plugin", "Traversable Macro Plugin",
+            "Functor Macro Plugin", "Functor Base Macro Plugin", "Traversable Macro Plugin",
             "Representable Macro Plugin", "Foldable Macro", "Contravariant Macro", "Algebra Monoid Macro Plugin",
             "Finite Macro Plugin", "Zipper Macro",
         ])

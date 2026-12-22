@@ -24,7 +24,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/free", branch: "main"),
         .package(url: "https://github.com/rule-codes/corecursive", branch: "main"),
         .package(url: "https://github.com/rule-codes/recursive", branch: "main"),
-        .package(url: "https://github.com/rule-codes/functor", branch: "main"),
+        .package(url: "https://github.com/rule-codes/functor", branch: "main", traits: [.defaults, "Finite"]),
         .package(url: "https://github.com/rule-codes/either", branch: "main"),
         .package(url: "https://github.com/rule-codes/product", branch: "main"),
         .package(url: "https://github.com/swiftlang/swift-syntax.git", "604.0.0"..<"605.0.0"),
