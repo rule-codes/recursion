@@ -5,3 +5,5 @@ extension Recursion {
         case histomorphism, futumorphism, hylomorphism, zygomorphism, chronomorphism
     }
 }
+
+extension Recursion.Scheme: Swift.Sendable {}
