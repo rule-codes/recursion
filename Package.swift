@@ -161,7 +161,6 @@ let package = Package(
                 .target(name: "Recursion"),
                 .product(name: "Functor", package: "functor"),
                 .product(name: "Functor Base Macro", package: "functor"),
-                .product(name: "Functor Invariant Macro", package: "functor"),
                 .product(name: "Functor Traversable Macro", package: "functor"),
                 .product(name: "Functor Representable Macro", package: "functor"),
                 .product(name: "Foldable", package: "foldable"),
